@@ -1,35 +1,25 @@
 /* Crie um array para 5 números (digitado pelo usuário) e ordene os números no array, na sequencia
 apresente os números ordenados, utilizar somente recursos explicados em aula. */
 
+// Extra: Usando Foreach, .length propriedades do array e .MAP
 
 
-/*
-int[] numeros = new int[5];
-int x;
-
-for (int i = 0; i < 5; i++)
-{
-    Console.Write($"Digite o {i + 1}º número: ");
-    numeros[i] = int.Parse(Console.ReadLine()!);
-}
+int[] numeros = Enumerable.Range(1, 5)
+    .Select(i =>
+    {
+        Console.Write($"Digite o {i}º número: ");
+        return int.Parse(Console.ReadLine()!);
+    })
+    .ToArray();
 
 Console.WriteLine();
 
-for (int i = 0; i < 5; i++)
+Array.Sort(numeros);
+
+foreach (int numero in numeros)
 {
-    for (int v = i + 1; v < 5; v++)
-    {
-        if (numeros[i] > numeros[v])
-        {
-            x = numeros[i];
-            numeros[i] = numeros[v];
-            numeros[v] = x;
-        }
-    }
+    Console.WriteLine(numero);
 }
 
-for (int i = 0; i < 5; i++)
-{
-    Console.WriteLine(numeros[i]);
-}
-*/
+
+// Mudanças: uso de diversas propriedades do array para evitar hardcoding e atribuição de variáveis temporárias para facilitar a ordenação dos números.
