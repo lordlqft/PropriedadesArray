@@ -1,20 +1,23 @@
 /* Crie um array para 6 números inteiros (digitados pelo usuário) e exiba todos usando for . */
 
-
+// Extra: Usando Foreach, .length propriedades do array e .MAP
 
 /*
-int[] numeros = new int[6];
+int[] numeros = Enumerable.Range(1, 6)
+            .Select(i =>
+            {
+                Console.Write($"Digite o {i}º número: ");
+                return int.Parse(Console.ReadLine()!);
+            })
+            .ToArray();
 
-for (int i = 0; i < 6; i++)
-{
-    Console.Write($"Digite o {i + 1}º número: ");
-    numeros[i] = int.Parse(Console.ReadLine()!);
-}
+Console.WriteLine("\nNúmeros digitados:");
 
-Console.WriteLine();
+numeros
+    .Select(n => $"Número: {n}")
+    .ToList()
+    .ForEach(Console.WriteLine);
 
-for (int i = 0; i < 6; i++)
-{
-    Console.WriteLine(numeros[i]);
-}
 */
+
+// Mudanças: uso do .Select para ler os números e formatar a saída, e uso do .ForEach para exibir os números.
